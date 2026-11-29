@@ -1,0 +1,11 @@
+# Render blueprint for the Vesper relay, which lives in relay/.
+# Nothing here affects the GitHub Pages site; Render reads it, Pages ignores it.
+services:
+  - type: web
+    name: vesper-relay
+    runtime: node
+    plan: free
+    rootDir: relay
+    buildCommand: ""
+    startCommand: node server.js
+    healthCheckPath: /health

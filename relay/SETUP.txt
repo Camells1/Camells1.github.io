@@ -1,0 +1,43 @@
+Putting the Vesper relay on Render - about 5 minutes, no card, no git
+=====================================================================
+
+1. Make a repository to hold these files
+   - github.com, green "New" button, name it  vesper-relay , Public, Create.
+   - On the empty repo page click "uploading an existing file".
+   - Drag in these three files:  server.js   package.json   render.yaml
+   - Click "Commit changes".
+
+2. Point Render at it
+   - render.com, sign in with GitHub.
+   - New  >  Web Service.
+   - Pick the vesper-relay repository.
+   - Render reads render.yaml and fills everything in. Check that Instance Type
+     says Free, then "Create Web Service".
+   - Wait for the log to say your service is live. First build is 1-2 minutes.
+
+3. Check it works
+   - Render shows a URL like  https://vesper-relay-xxxx.onrender.com
+   - Open  https://vesper-relay-xxxx.onrender.com/health  in a browser.
+   - You should see:  {"ok":true,"tracked":0}
+   - If you see that, the relay is running.
+
+4. Tell Vesper about it
+   - In the source, open  source/src/main/resources/vesper-owner.properties
+   - Set:   relay_url=https://vesper-relay-xxxx.onrender.com
+     (no trailing slash, and it must be https)
+   - Rebuild the jars. Until this line is filled in, the global relay stays
+     switched off and its toggle is hidden in game.
+
+5. In game
+   - Cosmetics module  >  turn on "Global relay (sends data)".
+   - Press the "Who is here" button to check it is talking to the service.
+
+Notes
+-----
+The free plan sleeps after about 15 minutes with no traffic. It does not matter
+much: Vesper clients announce every 30 seconds, so it stays awake while anyone is
+playing. The first player back after a quiet night waits up to a minute for it to
+wake, and sees an empty list until their next announce.
+
+Nothing is stored on disk. Restarting the service forgets everyone, and they
+re-announce within 30 seconds.
